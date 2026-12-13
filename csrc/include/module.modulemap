@@ -1,0 +1,4 @@
+module CSDL [extern_c] {
+    header "CSDL.h"
+    export *
+}
