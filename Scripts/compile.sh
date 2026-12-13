@@ -40,9 +40,11 @@ case "$family" in
   linux)
     if command -v apt-get >/dev/null && [ -n "${CI:-}" ]; then
       sudo apt-get update -q >/dev/null
-      sudo apt-get install -y -q libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev \
-        libwayland-dev libxkbcommon-dev wayland-protocols libegl-dev libgles-dev libdrm-dev libgbm-dev \
-        libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libibus-1.0-dev >/dev/null
+      # The build dependencies listed in SDL's README-linux for Ubuntu (headers of the backends SDL loads at run time).
+      sudo apt-get install -y -q pkg-config libasound2-dev libpulse-dev libaudio-dev libfribidi-dev libjack-dev libsndio-dev \
+        libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev \
+        libdrm-dev libgbm-dev libgl1-mesa-dev libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev \
+        libthai-dev libpipewire-0.3-dev libwayland-dev libdecor-0-dev liburing-dev >/dev/null
     fi
     build_one x86_64-unknown-linux-gnu -DCMAKE_C_COMPILER=clang
     ;;
