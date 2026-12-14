@@ -29,13 +29,18 @@ build_one() {
 
 case "$family" in
   apple)
-    build_one arm64-apple-macosx -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
-    build_one arm64-apple-ios -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=18.0
-    build_one arm64-apple-ios-simulator -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphonesimulator -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=18.0
-    build_one arm64-apple-tvos -DCMAKE_SYSTEM_NAME=tvOS -DCMAKE_OSX_SYSROOT=appletvos -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
-    build_one arm64-apple-tvos-simulator -DCMAKE_SYSTEM_NAME=tvOS -DCMAKE_OSX_SYSROOT=appletvsimulator -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
-    build_one arm64-apple-xros -DCMAKE_SYSTEM_NAME=visionOS -DCMAKE_OSX_SYSROOT=xros -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
-    build_one arm64-apple-xros-simulator -DCMAKE_SYSTEM_NAME=visionOS -DCMAKE_OSX_SYSROOT=xrsimulator -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
+    # Triples, SDKs and floors come from shared-actions' platforms.json (FRB_SHARED_ACTIONS is set by the build action).
+    while read -r triple _target sdk floor; do
+      case "$sdk" in
+        macosx) system=() ;;
+        iphone*) system=(-DCMAKE_SYSTEM_NAME=iOS) ;;
+        appletv*) system=(-DCMAKE_SYSTEM_NAME=tvOS) ;;
+        xr*) system=(-DCMAKE_SYSTEM_NAME=visionOS) ;;
+        *) echo "unknown Apple SDK '$sdk'" >&2; exit 1 ;;
+      esac
+      sysroot=(); [ "$sdk" = macosx ] || sysroot=(-DCMAKE_OSX_SYSROOT="$sdk")
+      build_one "$triple" ${system[@]+"${system[@]}"} ${sysroot[@]+"${sysroot[@]}"} -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET="$floor"
+    done < <(bash "${FRB_SHARED_ACTIONS:?set FRB_SHARED_ACTIONS to a shared-actions checkout}/scripts/platforms.sh" apple-triples)
     ;;
   linux)
     if command -v apt-get >/dev/null && [ -n "${CI:-}" ]; then
