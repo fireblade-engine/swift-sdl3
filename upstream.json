@@ -1,5 +1,5 @@
 {
   "repository": "https://github.com/libsdl-org/SDL",
-  "tag": "release-3.4.20",
+  "tag": "release-3.4.22",
   "versioning": "regex:^release-(?<major>[0-9]+)[.](?<minor>[0-9]+)[.](?<patch>[0-9]+)$"
 }
