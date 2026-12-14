@@ -5,6 +5,10 @@ import PackageDescription
 let binaries: [Target] = []
 // END BINARIES
 
+// BEGIN PLATFORMS (written by the shared-actions manifest writer from its platforms.json; empty on main)
+let platforms: [SupportedPlatform] = []
+// END PLATFORMS
+
 let cSettingsSDL: [CSetting] = [
     .define("SDL_MAIN_HANDLED"),
     .define("SDL_MAIN_USE_CALLBACKS")
@@ -53,7 +57,7 @@ let systemLibraries: [LinkerSetting] = [
 
 let package = Package(
     name: "swift-sdl3",
-    platforms: [.macOS(.v15), .iOS(.v18), .tvOS(.v26), .visionOS(.v26)],
+    platforms: platforms,
     products: [.library(name: "SDL", targets: ["SDL"])],
     targets: binaries + [
         .target(
