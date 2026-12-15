@@ -57,7 +57,7 @@ let systemLibraries: [LinkerSetting] = [
 
 let package = Package(
     name: "swift-sdl3",
-    platforms: platforms,
+    platforms: platforms.isEmpty ? nil : platforms, // SwiftPM rejects an empty list
     products: [.library(name: "SDL", targets: ["SDL"])],
     targets: binaries + [
         .target(
