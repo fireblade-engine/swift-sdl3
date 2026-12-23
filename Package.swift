@@ -2,11 +2,25 @@
 import PackageDescription
 
 // BEGIN BINARIES (written by the shared-actions manifest writer; empty on main, filled at release tags)
+#if os(macOS)
+let binaries: [Target] = [
+    .binaryTarget(name: "CSDL_Apple", url: "https://github.com/fireblade-engine/swift-sdl3/releases/download/3.4.2203/CSDL_Apple.artifactbundle.zip", checksum: "62fef6ad1b9816491534dac5c9663d6c695f05f6ed246fbe86124e8146f1e4ce"),
+]
+#elseif os(Linux)
+let binaries: [Target] = [
+    .binaryTarget(name: "CSDL_Linux", url: "https://github.com/fireblade-engine/swift-sdl3/releases/download/3.4.2203/CSDL_Linux.artifactbundle.zip", checksum: "d7822e16a4a5992bcd4e1f42b6dfa59eecae4b3ff0909c233a94c7cde767c0bf"),
+]
+#elseif os(Windows)
+let binaries: [Target] = [
+    .binaryTarget(name: "CSDL_Windows", url: "https://github.com/fireblade-engine/swift-sdl3/releases/download/3.4.2203/CSDL_Windows.artifactbundle.zip", checksum: "184c6c4a5889d4dd08dca5e385b109109196c5ccdba2a0ea31c5f8a90d2bb8d0"),
+]
+#else
 let binaries: [Target] = []
+#endif
 // END BINARIES
 
 // BEGIN PLATFORMS (written by the shared-actions manifest writer from its platforms.json; empty on main)
-let platforms: [SupportedPlatform] = []
+let platforms: [SupportedPlatform] = [.macOS("15.0"), .iOS("18.0"), .tvOS("26.0"), .visionOS("26.0")]
 // END PLATFORMS
 
 let cSettingsSDL: [CSetting] = [
